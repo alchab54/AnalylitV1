@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AnalyLit - Plateforme d'Analyse IA</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>">
+</head>
+<body>
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">Chargement...</div>
+    </div>
+
+    <div id="toastContainer" class="toast-container"></div>
+
+    <div class="app">
+        <header class="app-header">
+            <div class="brand">
+                <div class="brand-icon">🧠</div>
+                <div class="brand-text">
+                    <h1>AnalyLit</h1>
+                    <span class="version">v1.1.0</span>
+                </div>
+            </div>
+            <div id="currentProjectDisplay" class="current-project" style="display: none;">
+                Projet: <strong id="currentProjectName"></strong>
+            </div>
+        </header>
+
+        <div class="app-content">
+            <nav class="main-nav">
+                <div class="nav-container">
+                    <div class="nav-item nav-item--active" data-section="projects"><span class="nav-icon">📁</span><span>Projets</span></div>
+                    <div class="nav-item" data-section="extraction"><span class="nav-icon">🤖</span><span>Extraction IA</span></div>
+                    <div class="nav-item" data-section="results"><span class="nav-icon">📊</span><span>Résultats</span></div>
+                    <div class="nav-item" data-section="analysis"><span class="nav-icon">🔍</span><span>Analyse</span></div>
+                    <div class="nav-item" data-section="settings"><span class="nav-icon">⚙️</span><span>Paramètres</span></div>
+                </div>
+            </nav>
+
+            <main class="main-content">
+                <!-- Section Projets -->
+                <section id="projectsSection" class="content-section content-section--active">
+                    <div class="section-header">
+                        <h2>Gestion des Projets</h2>
+                        <button class="btn btn--primary" data-modal="newProjectModal">Nouveau Projet</button>
+                    </div>
+                    <div id="projectsStats" class="stats-grid"></div>
+                    <div id="projectsList"></div>
+                </section>
+
+                <!-- Section Extraction -->
+                <section id="extractionSection" class="content-section">
+                    <div class="section-header"><h2>🤖 Extraction par IA</h2></div>
+                    <div class="card">
+                        <div class="form-group">
+                            <label class="form-label" for="modelSelect">Modèle IA</label>
+                            <select id="modelSelect" class="form-select"></select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="pmidsInput">PMIDs (un par ligne)</label>
+                            <textarea id="pmidsInput" class="form-textarea" rows="10"></textarea>
+                        </div>
+                        <button id="runPipelineBtn" class="btn btn--primary">🚀 Lancer l'Analyse</button>
+                    </div>
+                </section>
+
+                <!-- Section Résultats -->
+                <section id="resultsSection" class="content-section">
+                    <div class="section-header">
+                        <h2>📊 Résultats de l'Analyse</h2>
+                        <div class="section-actions"></div>
+                    </div>
+                    <div id="resultsContainer"></div>
+                </section>
+
+                <!-- Section Analyse -->
+                <section id="analysisSection" class="content-section">
+                    <div class="section-header"><h2>🔍 Analyse Approfondie</h2></div>
+                    <div class="card">
+                        <h3>📝 Génération de Discussion</h3>
+                        <p>Générer un brouillon de discussion académique basé sur les résultats.</p>
+                        <button id="generateDiscussionBtn" class="btn btn--primary">Générer</button>
+                        <div id="discussionContainer"></div>
+                    </div>
+                </section>
+
+                <!-- Section Paramètres -->
+                <section id="settingsSection" class="content-section">
+                    <div class="section-header"><h2>⚙️ Paramètres & État du Système</h2></div>
+                    <div id="systemHealth" class="stats-grid"></div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modale Nouveau Projet -->
+    <div id="newProjectModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header"><h3>Créer un Nouveau Projet</h3><button class="modal-close" data-close-modal="newProjectModal">&times;</button></div>
+            <form id="newProjectForm">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label class="form-label" for="projectName">Nom du projet</label>
+                        <input type="text" id="projectName" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="projectDescription">Description</label>
+                        <textarea id="projectDescription" class="form-textarea" rows="4"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn--secondary" data-close-modal="newProjectModal">Annuler</button>
+                    <button type="submit" class="btn btn--primary">Créer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modale Suppression -->
+    <div id="deleteProjectModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header"><h3>Confirmer la Suppression</h3><button class="modal-close" data-close-modal="deleteProjectModal">&times;</button></div>
+            <div class="modal-body">
+                <p>Êtes-vous sûr de vouloir supprimer le projet <strong id="deleteProjectName"></strong> ? Cette action est irréversible.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn--secondary" data-close-modal="deleteProjectModal">Annuler</button>
+                <button type="button" id="confirmDeleteBtn" class="btn btn--danger">Supprimer</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

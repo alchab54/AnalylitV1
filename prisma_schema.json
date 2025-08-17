@@ -1,0 +1,67 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PRISMA 2020 Extraction Schema with JBI Extensions",
+  "description": "Schéma de validation pour les extractions conformes aux standards PRISMA 2020 et extensions JBI",
+  "type": "object",
+  "properties": {
+    "study_identification": {
+      "type": "object",
+      "properties": {
+        "study_type": { "type": "string" },
+        "study_design": { "type": "string" }
+      },
+      "required": ["study_type"]
+    },
+    "eligibility_criteria": {
+      "type": "object",
+      "properties": {
+        "population": { "type": "string" },
+        "inclusion_criteria": { "type": "string" },
+        "exclusion_criteria": { "type": "string" }
+      },
+      "required": ["population"]
+    },
+    "interventions": {
+      "type": "object",
+      "properties": {
+        "intervention_group": { "type": "string" },
+        "control_group": { "type": "string" }
+      },
+      "required": ["intervention_group"]
+    },
+    "outcomes": {
+      "type": "object",
+      "properties": {
+        "primary_outcomes": { "type": "string" },
+        "secondary_outcomes": { "type": "string" }
+      },
+      "required": ["primary_outcomes"]
+    },
+    "results": {
+      "type": "object",
+      "properties": {
+        "outcomes_data": { "type": "string" }
+      }
+    },
+    "conclusions": {
+      "type": "object",
+      "properties": {
+        "main_conclusions": { "type": "string" }
+      },
+      "required": ["main_conclusions"]
+    },
+    "limitations": {
+      "type": "object",
+      "properties": {
+        "study_limitations": { "type": "string" }
+      }
+    }
+  },
+  "required": [
+    "study_identification",
+    "eligibility_criteria",
+    "interventions",
+    "outcomes",
+    "conclusions"
+  ]
+}

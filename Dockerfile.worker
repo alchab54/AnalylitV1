@@ -1,0 +1,54 @@
+# AnalyLit V1.0.9 - Dockerfile Worker
+# Image spécialisée pour le worker RQ
+
+FROM python:3.11-slim
+
+LABEL maintainer="AnalyLit Team"
+LABEL version="1.0.9"
+LABEL description="AnalyLit Worker - AI Analysis Task Processor"
+
+# Configuration des variables d'environnement
+ENV PYTHONUNBUFFERED=1
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONPATH=/app
+
+# Installation des dépendances système
+RUN apt-get update && apt-get install -y \
+    curl \
+    gcc \
+    g++ \
+    git \
+    && rm -rf /var/lib/apt/lists/*
+
+# Création de l'utilisateur applicatif
+RUN groupadd -r analylit && useradd -r -g analylit -d /app -s /bin/bash analylit
+
+# Création des répertoires
+RUN mkdir -p /app/projects /app/logs
+RUN chown -R analylit:analylit /app
+
+# Installation des dépendances Python
+COPY requirements-worker.txt /tmp/
+RUN pip install --no-cache-dir --upgrade pip
+RUN pip install --no-cache-dir -r /tmp/requirements-worker.txt
+
+# Copie du code source
+COPY --chown=analylit:analylit worker.py /app/
+COPY --chown=analylit:analylit tasks.py /app/
+
+# Configuration des volumes
+VOLUME ["/app/projects", "/app/logs"]
+
+# Configuration utilisateur
+USER analylit
+
+# Port d'exposition (pour monitoring)
+EXPOSE 6900
+
+# Point d'entrée
+WORKDIR /app
+CMD ["python", "worker.py"]
+
+# Healthcheck
+HEALTHCHECK --interval=60s --timeout=10s --start-period=30s --retries=3 \
+  CMD python -c "import redis; redis.from_url('redis://redis:6379/0').ping()" || exit 1

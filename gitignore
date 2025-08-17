@@ -1,0 +1,162 @@
+# .gitignore pour AnalyLit V1.0.1
+
+# === DONNÉES SENSIBLES ===
+*.env
+.env.local
+.env.production
+.env.development
+secrets/
+keys/
+
+# === BASE DE DONNÉES ===
+*.db
+*.sqlite
+*.sqlite3
+database.db
+projects/*/
+logs/*.log
+
+# === MODÈLES IA (VOLUMINEUX) ===
+models/
+*.gguf
+*.bin
+ollama_data/
+
+# === PYTHON ===
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+*.manifest
+*.spec
+pip-log.txt
+pip-delete-this-directory.txt
+
+# === ENVIRONNEMENTS VIRTUELS ===
+.env/
+.venv/
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# === JUPYTER NOTEBOOKS ===
+.ipynb_checkpoints
+*.ipynb
+
+# === CACHE ===
+.cache/
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+
+# === DOCKER ===
+.dockerignore
+Dockerfile.dev
+docker-compose.override.yml
+docker-compose.dev.yml
+.docker/
+
+# === NODE.JS (SI UTILISÉ) ===
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.npm
+.node_repl_history
+
+# === OS ===
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+# === ÉDITEURS ===
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.settings/
+*.sublime-*
+
+# === LOGS ===
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# === TEMPORAIRES ===
+tmp/
+temp/
+.tmp/
+.temp/
+*.tmp
+*.temp
+
+# === SAUVEGARDES ===
+backup/
+*.backup
+*.bak
+*.orig
+
+# === UPLOADS UTILISATEURS ===
+uploads/
+user_files/
+attachments/
+
+# === TESTS ===
+.pytest_cache/
+test_results/
+coverage_html/
+.coverage
+
+# === CERTIFICATS SSL ===
+*.pem
+*.key
+*.crt
+*.cert
+ssl/
+
+# === CONFIGURATION LOCALE ===
+local_config.py
+local_settings.py
+config_local.yml
